@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runverdict"
+version = "0.1.0"
+description = "Say what a headless `claude -p` run really did: exit 0 and subtype success can still mean every tool call was denied or the CLI was not logged in."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Artur Vakhitov" }]
+keywords = ["claude-code", "headless", "ai-agents", "cron", "launchd", "automation"]
+
+[project.scripts]
+runverdict = "runverdict.cli:main"
+
+[tool.setuptools]
+packages = ["runverdict"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
