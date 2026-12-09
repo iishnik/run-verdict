@@ -21,6 +21,13 @@ def test_classify_stdin_json():
     assert p.returncode == 0 and json.loads(p.stdout)["status"] == "ok"
 
 
+def test_run_missing_command_is_clear_error():
+    p = run(["run", "--", "runverdict-no-such-command"])
+    assert p.returncode == 127
+    assert "cannot start 'runverdict-no-such-command'" in p.stderr
+    assert "Traceback" not in p.stderr
+
+
 def cat_cmd(name):
     return [sys.executable, "-c", f"import sys;sys.stdout.write(open({str(FIX / name)!r}).read())"]
 
