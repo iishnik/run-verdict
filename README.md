@@ -13,7 +13,7 @@ $ runverdict run --timeout 600 --ledger runs.jsonl --name nightly -- \
 runverdict: DENIED (exit 10): 1 tool call(s) were denied (Write); the run looks successful but did not do the work
 ```
 
-The same run, as the CLI itself reports it (real output, Claude Code 2.1.337): process exit `0`, `subtype: "success"`, `is_error: false`, and `permission_denials` holding two refused calls. [`tests/fixtures`](tests/fixtures) has the recorded results.
+A recorded run of the same kind, as the CLI itself reports it (Claude Code 2.1.337): process exit `0`, `subtype: "success"`, `is_error: false`, and `permission_denials` holding two refused calls. [`tests/fixtures`](tests/fixtures) has the recorded results.
 
 ## Verdicts
 
