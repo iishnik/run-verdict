@@ -3,4 +3,4 @@ from .core import (  # noqa: F401
     Verdict, classify, extract_result,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

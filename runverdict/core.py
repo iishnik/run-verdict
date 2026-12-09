@@ -136,7 +136,7 @@ def classify(result: dict[str, Any] | None, exit_code: int | None = None) -> Ver
         return verdict(ERROR, f"run reported an error ({subtype or 'is_error'})")
     if denied:
         names = ", ".join(sorted(set(denied)))
-        return verdict(DENIED, f"{len(denied)} tool call(s) were denied ({names}); the run looks successful but did not do the work")
+        return verdict(DENIED, f"{len(denied)} tool call(s) were denied ({names}); the run looks successful but may be incomplete")
     if exit_code not in (None, 0):
         return verdict(ERROR, f"process exited {exit_code}")
     if not text.strip():

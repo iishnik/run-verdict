@@ -10,7 +10,7 @@ A scheduled `claude -p` job can exit `0`, print `"subtype": "success"` and `"is_
 $ runverdict run --timeout 600 --ledger runs.jsonl --name nightly -- \
     claude -p "Create a file named x.txt containing hello" \
     --output-format json --permission-mode dontAsk --max-turns 5
-runverdict: DENIED (exit 10): 1 tool call(s) were denied (Write); the run looks successful but did not do the work
+runverdict: DENIED (exit 10): 1 tool call(s) were denied (Write); the run looks successful but may be incomplete
 ```
 
 A recorded run of the same kind, as the CLI itself reports it (Claude Code 2.1.337): process exit `0`, `subtype: "success"`, `is_error: false`, and `permission_denials` holding two refused calls. [`tests/fixtures`](tests/fixtures) has the recorded results.
@@ -20,7 +20,7 @@ A recorded run of the same kind, as the CLI itself reports it (Claude Code 2.1.3
 | Status | Exit | Means |
 |---|---|---|
 | `ok` | 0 | finished, nothing denied, non-empty result |
-| `denied` | 10 | the run finished, but tool calls were denied (`permission_denials` is not empty) |
+| `denied` | 10 | the run finished, but tool calls were denied (`permission_denials` is not empty): the work may be incomplete, check what was refused |
 | `auth` | 11 | not logged in, or no credential (the CLI reports `subtype: success` here) |
 | `max_turns` | 12 | stopped at `--max-turns` |
 | `budget` | 13 | stopped at `--max-budget-usd` |
@@ -30,6 +30,8 @@ A recorded run of the same kind, as the CLI itself reports it (Claude Code 2.1.3
 | `timeout` | 17 | killed by the wall-clock limit of `runverdict run` |
 | `malformed` | 18 | no result object in the output |
 | `skipped` | 20 | another run holds the lock (the command did not start) |
+
+`runverdict run` itself exits `127` when the command cannot be started (the shell convention), `2` on a usage error.
 
 ## Install
 
