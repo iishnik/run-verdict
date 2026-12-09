@@ -63,7 +63,11 @@ def _run(args: argparse.Namespace) -> int:
             return verdict.exit_code
 
     started = time.monotonic()
-    output, code, timed_out = _execute(command, args.timeout)
+    try:
+        output, code, timed_out = _execute(command, args.timeout)
+    except OSError as exc:
+        print(f"runverdict run: cannot start {command[0]!r}: {exc.strerror or exc}", file=sys.stderr)
+        return 127
     elapsed = time.monotonic() - started
 
     sys.stdout.write(output)
